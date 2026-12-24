@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "artefact": "comments-engine",
+  "requirements": [
+    {
+      "id": "application-postgresql",
+      "kind": "postgresql",
+      "port": "PgPool",
+      "contract": "CONTRACT.md",
+      "compatibility": "PostgreSQL 18; scoped pg-compatible transaction pool; UTF-8; comments_engine owner schema, separate migration and runtime roles; DB-01",
+      "optional": false,
+      "failureBehavior": "Fail readiness; refuse affected reads and writes, preserve uncertainty and recover durable work; no ephemeral fallback."
+    },
+    {
+      "id": "utc-assurance",
+      "kind": "clock",
+      "port": "TimeBinding",
+      "contract": "CONTRACT.md",
+      "compatibility": "Qualified current UTC and elapsed time; current installation evidence under UTC-01; no unauthorised host clock control",
+      "optional": false,
+      "failureBehavior": "Refuse time-dependent effects while untrusted; protect existing claims and reconcile on recovery."
+    }
+  ]
+}
