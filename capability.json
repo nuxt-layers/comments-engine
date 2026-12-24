@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "1",
+  "name": "@nuxt-layers/comments-engine",
+  "version": "0.0.0",
+  "status": "target-contract",
+  "classification": "platform",
+  "provides": [
+    {
+      "capability": "CommentsEngine",
+      "contractVersion": "1",
+      "interfaces": [
+        "comment-lifecycle",
+        "thread-query",
+        "comment-enforcement",
+        "discussion-policy",
+        "comment-history",
+        "comment-appreciation",
+        "comment-http",
+        "comment-errors",
+        "comment-events",
+        "comment-report-source",
+        "comment-discovery",
+        "comment-rights",
+        "comment-operations",
+        "comment-presentation",
+        "help-resources",
+        "internationalisation-resources"
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "capability": "IAMIntegration",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "caller-resolution",
+        "access-decision-port"
+      ],
+      "purpose": "Trusted caller and standing; Resource-scoped access decisions"
+    },
+    {
+      "capability": "Clock",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "current-time",
+        "temporal-arithmetic"
+      ],
+      "purpose": "Authoritative instants; Elapsed deadlines"
+    },
+    {
+      "capability": "UUIDGenerator",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "generate-uuid"
+      ],
+      "purpose": "Owned record and event identifiers"
+    },
+    {
+      "capability": "ErrorNormalisation",
+      "contractVersion": "1",
+      "optional": false,
+      "interfaces": [
+        "normalise-error"
+      ],
+      "purpose": "Source errors"
+    },
+    {
+      "capability": "Publisher",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "publication-query"
+      ],
+      "purpose": "Selected Publisher target class"
+    },
+    {
+      "capability": "Configuration",
+      "contractVersion": "2",
+      "optional": true,
+      "interfaces": [
+        "effective-settings",
+        "setting-declaration"
+      ],
+      "purpose": "Governed settings; Governed settings"
+    },
+    {
+      "capability": "ContentSecurity",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "assessment-request"
+      ],
+      "purpose": "Applicable mandatory screening"
+    },
+    {
+      "capability": "RichText",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "validate-rich-text",
+        "safe-content-tree"
+      ],
+      "purpose": "Inline text mode; Inline text mode"
+    },
+    {
+      "capability": "Moderation",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "case-intake",
+        "moderation-decision",
+        "appeal"
+      ],
+      "purpose": "Selected case mode; Selected case mode; Selected case mode"
+    },
+    {
+      "capability": "LegalCompliance",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "qualified-constraint",
+        "hold-instruction"
+      ],
+      "purpose": "Applicable legal qualification; Applicable preservation"
+    },
+    {
+      "capability": "Privacy",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "disclosure-constraint",
+        "retention-coordination"
+      ],
+      "purpose": "Applicable privacy qualification; Applicable rights and disposition"
+    },
+    {
+      "capability": "Verification",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "qualified-finding"
+      ],
+      "purpose": "Qualified assurance required"
+    },
+    {
+      "capability": "Profile",
+      "contractVersion": "3",
+      "optional": true,
+      "interfaces": [
+        "disclosure-view"
+      ],
+      "purpose": "Author attribution"
+    },
+    {
+      "capability": "Audit",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "evidence-intake"
+      ],
+      "purpose": "Mandatory independent evidence mode"
+    },
+    {
+      "capability": "Logging",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "diagnostic-intake"
+      ],
+      "purpose": "Selected diagnostic sink"
+    },
+    {
+      "capability": "Observability",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "signal-intake"
+      ],
+      "purpose": "Selected telemetry sink"
+    },
+    {
+      "capability": "MessageQueue",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "message-handoff"
+      ],
+      "purpose": "Distributed event delivery"
+    },
+    {
+      "capability": "Scheduler",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "schedule-registration",
+        "occurrence-dispatch"
+      ],
+      "purpose": "External scheduling; External scheduling"
+    },
+    {
+      "capability": "Workflow",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "approval-outcome"
+      ],
+      "purpose": "Policy-required procedure"
+    },
+    {
+      "capability": "Notifications",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "notice-intake"
+      ],
+      "purpose": "Selected notices"
+    },
+    {
+      "capability": "Search",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "source-registration"
+      ],
+      "purpose": "Selected discovery"
+    },
+    {
+      "capability": "Reporting",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "report-source"
+      ],
+      "purpose": "Selected report assembly"
+    },
+    {
+      "capability": "Caching",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "cache-read",
+        "cache-write",
+        "cache-invalidation"
+      ],
+      "purpose": "Derived acceleration; Derived acceleration; Derived acceleration"
+    },
+    {
+      "capability": "Federation",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "publication-exchange",
+        "withdrawal",
+        "synchronisation"
+      ],
+      "purpose": "Explicit public federation; Explicit public federation; Explicit public federation"
+    },
+    {
+      "capability": "ThemeManager",
+      "contractVersion": null,
+      "contractStatus": "unpublished",
+      "optional": true,
+      "interfaces": [
+        "effective-theme"
+      ],
+      "purpose": "Native presentation"
+    },
+    {
+      "capability": "UI",
+      "contractVersion": "1",
+      "optional": true,
+      "interfaces": [
+        "component-library"
+      ],
+      "purpose": "Native presentation"
+    },
+    {
+      "capability": "Identity",
+      "contractVersion": "2",
+      "optional": false,
+      "interfaces": [
+        "standing-query"
+      ],
+      "purpose": "Current trusted principal standing"
+    },
+    {
+      "capability": "Authentication",
+      "contractVersion": "2",
+      "optional": false,
+      "interfaces": [
+        "authentication-assertion"
+      ],
+      "purpose": "Trusted session and service assertions"
+    },
+    {
+      "capability": "Authorisation",
+      "contractVersion": "5",
+      "optional": false,
+      "interfaces": [
+        "access-decision"
+      ],
+      "purpose": "Current resource and action decisions"
+    }
+  ],
+  "publicExports": [
+    ".",
+    "./contracts",
+    "./client",
+    "./testing"
+  ],
+  "ports": [
+    {
+      "port": "PgPool",
+      "optional": false,
+      "purpose": "Scoped durable PostgreSQL runtime and migration connections"
+    },
+    {
+      "port": "AuthorityBinding",
+      "optional": false,
+      "purpose": "Verified caller and resource permission decisions"
+    },
+    {
+      "port": "TimeBinding",
+      "optional": false,
+      "purpose": "Qualified time and elapsed arithmetic"
+    },
+    {
+      "port": "TargetRegistration",
+      "optional": false,
+      "purpose": "Source-owned eligibility per activated resource class"
+    },
+    {
+      "port": "SelectedIntegrations",
+      "optional": true,
+      "purpose": "Conditional selected-mode provider projections, mandatory if policy requires them"
+    }
+  ],
+  "integration": {
+    "composition": "composeCommentsEngine",
+    "core": "createCommentsEngine"
+  }
+}
