@@ -69,8 +69,7 @@
     },
     {
       "capability": "Publisher",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "publication-query"
@@ -89,8 +88,7 @@
     },
     {
       "capability": "ContentSecurity",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "assessment-request"
@@ -109,8 +107,7 @@
     },
     {
       "capability": "Moderation",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "case-intake",
@@ -141,8 +138,7 @@
     },
     {
       "capability": "Verification",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "qualified-finding"
@@ -253,8 +249,7 @@
     },
     {
       "capability": "Federation",
-      "contractVersion": null,
-      "contractStatus": "unpublished",
+      "contractVersion": "1",
       "optional": true,
       "interfaces": [
         "publication-exchange",
